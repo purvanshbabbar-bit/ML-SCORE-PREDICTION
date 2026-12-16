@@ -168,16 +168,6 @@ own_prediction = st.number_input(
 st.write(f"Your prediction: **{own_prediction:.2f}**")
 st.write(f"ML model prediction: **{predictions[0]:.2f}**")
 
-actual_r3 = st.number_input(
-    "Enter actual Round 3 score when available",
-    min_value=0.0,
-    max_value=100.0,
-    value=0.0
-)
-
-if actual_r3 > 0:
-    st.write(f"Your prediction error: {abs(own_prediction-actual_r3):.2f}")
-    st.write(f"ML prediction error: {abs(predictions[0]-actual_r3):.2f}")
 
 # What-if simulator
 st.header("🧪 What-If Simulator")
