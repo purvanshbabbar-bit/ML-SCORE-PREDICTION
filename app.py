@@ -200,14 +200,39 @@ st.info(
     "Predictions and evaluation metrics are not verified against real student results. "
     "Model performance on synthetic data does not guarantee real-world accuracy."
 )
-st.header("My Round 3 Prediction")
+st.header("🎯 Round 3 Score Prediction")
 
+# Your personal prediction
 my_prediction = st.number_input(
-    "Enter your own predicted Round 3 score",
+    "Enter your predicted Round 3 score",
     min_value=0.0,
     max_value=100.0,
-    value=76.0
+    value=76.0,
+    step=0.5
 )
 
-st.write("My Personal Prediction:", my_prediction)
-st.write("ML Model Prediction:", round(float(predicted_scores[0]), 2))
+# ML model prediction
+model_prediction = float(predicted_scores[0])
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric("My Round 3 Prediction", f"{my_prediction:.2f}")
+
+with col2:
+    st.metric("ML Model Prediction", f"{model_prediction:.2f}")
+
+# Actual score
+actual_score = st.number_input(
+    "Actual Round 3 Score (enter when announced)",
+    min_value=0.0,
+    max_value=100.0,
+    value=0.0
+)
+
+if actual_score > 0:
+    st.success(f"Actual Round 3 Score: {actual_score:.2f}")
+    st.write(
+        "Difference from my prediction:",
+        round(abs(actual_score - my_prediction), 2)
+    )
