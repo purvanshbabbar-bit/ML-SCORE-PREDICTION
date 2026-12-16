@@ -218,3 +218,38 @@ elif final_average >= 60:
     st.warning("Your predicted performance is AVERAGE.")
 else:
     st.error("Your predicted performance is LOW.")
+
+st.markdown("""
+<style>
+
+.stApp {
+    background-color: #F5F7FB;
+}
+
+h1, h2, h3 {
+    color: #172554;
+}
+
+div[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.stButton button {
+    background-color: #2563EB;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 18px;
+}
+
+.stButton button:hover {
+    background-color: #1D4ED8;
+    color: white;
+}
+
+</style>
+""", unsafe_allow_html=True)
