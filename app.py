@@ -206,7 +206,7 @@ my_prediction = st.number_input(
     "Enter your own predicted Round 3 score",
     min_value=0.0,
     max_value=100.0,
-    value=75.0
+    value=76.0
 )
 
 st.write("My Personal Prediction:", my_prediction)
