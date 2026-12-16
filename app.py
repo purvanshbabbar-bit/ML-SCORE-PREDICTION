@@ -14,7 +14,7 @@ from sklearn.metrics import (
 
 st.set_page_config(page_title="ML Score Prediction", page_icon="🎓", layout="wide")
 
-st.title("🎓 ML Score Prediction Website")
+st.title("🎓 ML Score Prediction Web App")
 st.write("Predict future academic SCORES using Machine Learning.")
 st.write("To enter name and view the round 1 and round 2 scores- click on the top left icon one your mobile screen")
 
