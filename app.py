@@ -324,3 +324,43 @@ with col6:
     Learned how to build a Streamlit application and deploy it
     using Streamlit Community Cloud.
     """)
+
+
+
+
+# ==========================================
+# REGRESSION MODEL PERFORMANCE COMPARISON
+# ==========================================
+
+import plotly.express as px
+
+st.markdown("---")
+st.header("🏆 ML Model Performance Comparison")
+
+st.subheader("1. Regression Model Evaluation")
+
+regression_metrics = reg_results.melt(
+    id_vars=["Model"],
+    value_vars=["MAE", "MSE", "RMSE"],
+    var_name="Metric",
+    value_name="Score"
+)
+
+fig1 = px.bar(
+    regression_metrics,
+    x="Model",
+    y="Score",
+    color="Metric",
+    barmode="group",
+    text_auto=".2f",
+    title="Regression Models: Error Comparison"
+)
+
+fig1.update_layout(
+    template="plotly_white",
+    xaxis_title="Regression Models",
+    yaxis_title="Error Value",
+    legend_title="Evaluation Metrics"
+)
+
+st.plotly_chart(fig1, use_container_width=True)
