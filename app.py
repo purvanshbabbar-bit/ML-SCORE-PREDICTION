@@ -189,7 +189,7 @@ st.metric("Simulated Final Average", f"{sim_average:.2f}")
 st.info(
     "Note: The training dataset is synthetic and generated for demonstration. "
     "Predictions and evaluation metrics are not verified against real student results. "
-    "Model performance on synthetic data does not guarantee real-world accuracy."
+    "Model performance on synthetic data does not guarantee real world accuracy."
 )
 
 import plotly.graph_objects as go
