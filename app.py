@@ -200,28 +200,6 @@ st.info(
     "Predictions and evaluation metrics are not verified against real student results. "
     "Model performance on synthetic data does not guarantee real-world accuracy."
 )
-st.header("🎯 Round 3 Score Prediction")
-
-# Your personal prediction
-my_prediction = st.number_input(
-    "Enter your predicted Round 3 score",
-    min_value=0.0,
-    max_value=100.0,
-    value=76.0,
-    step=0.5
-)
-
-# ML model prediction
-model_prediction = float(predictions[0])
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric("My Round 3 Prediction", f"{my_prediction:.2f}")
-
-with col2:
-    st.metric("ML Model Prediction", f"{model_prediction:.2f}")
-
 
 import plotly.graph_objects as go
 
