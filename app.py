@@ -222,33 +222,39 @@ else:
 st.markdown("""
 <style>
 
+/* Main website background */
 .stApp {
-    background-color: #F5F7FB;
+    background: linear-gradient(
+        135deg,
+        #E0F2FE,
+        #EEF2FF,
+        #FCE7F3
+    );
 }
 
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #DBEAFE;
+}
+
+/* Main headings */
 h1, h2, h3 {
-    color: #172554;
+    color: #1E3A8A;
 }
 
+/* Metric cards */
 div[data-testid="stMetric"] {
     background-color: white;
-    padding: 18px;
-    border-radius: 12px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
 }
 
+/* Buttons */
 .stButton button {
     background-color: #2563EB;
     color: white;
-    border-radius: 8px;
-    border: none;
-    padding: 10px 18px;
-}
-
-.stButton button:hover {
-    background-color: #1D4ED8;
-    color: white;
+    border-radius: 10px;
 }
 
 </style>
