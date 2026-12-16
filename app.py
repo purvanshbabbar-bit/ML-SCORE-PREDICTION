@@ -15,7 +15,8 @@ from sklearn.metrics import (
 st.set_page_config(page_title="ML Score Prediction", page_icon="🎓", layout="wide")
 
 st.title("🎓 ML Score Prediction Dashboard")
-st.write("Predict future academic performance using Machine Learning.")
+st.write("Predict future academic SCORES using Machine Learning.")
+st.write("To enter name and view the round 1 and round 2 scores- click on the top left icon one your mobile screen")
 
 # Generate clearly labelled synthetic training data
 np.random.seed(42)
@@ -259,3 +260,67 @@ div[data-testid="stMetric"] {
 
 </style>
 """, unsafe_allow_html=True)
+
+st.markdown("---")
+
+st.header("🎓 What I Learned Through This Project")
+
+st.write(
+    "Building this ML Score Prediction project helped me understand "
+    "how Machine Learning works in a practical environment, from "
+    "creating a dataset to training models and deploying a web application."
+)
+
+# Learning journey cards
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.info("""
+    **1. Data Generation**
+
+    Understood how datasets are structured and how features and target
+    variables are used in Machine Learning.
+    """)
+
+with col2:
+    st.info("""
+    **2. Model Training**
+
+    Learned how to train different ML algorithms and use them to
+    predict future scores.
+    """)
+
+with col3:
+    st.info("""
+    **3. Model Evaluation**
+
+    Understood how evaluation metrics help us compare models and
+    measure their performance.
+    """)
+
+col4, col5, col6 = st.columns(3)
+
+with col4:
+    st.success("""
+    **4. Regression**
+
+    Learned to predict continuous numerical values such as future
+    examination scores.
+    """)
+
+with col5:
+    st.success("""
+    **5. Classification**
+
+    Learned to classify predicted performance into High, Average
+    and Low categories.
+    """)
+
+with col6:
+    st.success("""
+    **6. Deployment**
+
+    Learned how to build a Streamlit application and deploy it
+    using Streamlit Community Cloud.
+    """)
