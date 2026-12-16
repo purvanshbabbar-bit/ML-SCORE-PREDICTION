@@ -382,40 +382,30 @@ st.plotly_chart(fig2, use_container_width=True)
 
 
 st.markdown("---")
-st.subheader("Best Performing Models")
+st.subheader("3. Classification Model Evaluation")
 
-best_regression = reg_results.loc[
-    reg_results["RMSE"].idxmin()
-]
+classification_metrics = class_results.melt(
+    id_vars=["Model"],
+    value_vars=["Accuracy", "Precision", "Recall", "F1 Score"],
+    var_name="Metric",
+    value_name="Score"
+)
 
-best_classification = class_results.loc[
-    class_results["F1 Score"].idxmax()
-]
+fig3 = px.bar(
+    classification_metrics,
+    x="Model",
+    y="Score",
+    color="Metric",
+    barmode="group",
+    text_auto=".3f",
+    title="Classification Models: Performance Comparison"
+)
 
-col1, col2 = st.columns(2)
+fig3.update_layout(
+    template="plotly_white",
+    yaxis_range=[0, 1],
+    xaxis_title="Classification Models",
+    yaxis_title="Evaluation Score"
+)
 
-with col1:
-    st.success("Best Regression Model")
-
-    st.metric(
-        "Algorithm",
-        best_regression["Model"]
-    )
-
-    st.metric(
-        "RMSE",
-        round(best_regression["RMSE"], 3)
-    )
-
-with col2:
-    st.success("Best Classification Model")
-
-    st.metric(
-        "Algorithm",
-        best_classification["Model"]
-    )
-
-    st.metric(
-        "F1 Score",
-        round(best_classification["F1 Score"], 3)
-    )
+st.plotly_chart(fig3, use_container_width=True)
