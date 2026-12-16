@@ -222,20 +222,6 @@ with col1:
 with col2:
     st.metric("ML Model Prediction", f"{model_prediction:.2f}")
 
-# Actual score
-actual_score = st.number_input(
-    "Actual Round 3 Score (enter when announced)",
-    min_value=0.0,
-    max_value=100.0,
-    value=0.0
-)
-
-if actual_score > 0:
-    st.success(f"Actual Round 3 Score: {actual_score:.2f}")
-    st.write(
-        "Difference from my prediction:",
-        round(abs(actual_score - my_prediction), 2)
-    )
 
 import plotly.graph_objects as go
 
