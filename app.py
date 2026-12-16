@@ -212,7 +212,7 @@ my_prediction = st.number_input(
 )
 
 # ML model prediction
-model_prediction = float(predicted_scores[0])
+model_prediction = float(predictions[0])
 
 col1, col2 = st.columns(2)
 
