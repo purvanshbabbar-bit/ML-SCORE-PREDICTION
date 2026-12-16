@@ -327,17 +327,12 @@ with col6:
 
 
 
-
-# ==========================================
-# REGRESSION MODEL PERFORMANCE COMPARISON
-# ==========================================
-
 import plotly.express as px
 
 st.markdown("---")
-st.header("🏆 ML Model Performance Comparison")
+st.header("🏆 Few ML Model Performance Comparison Grapghs:")
 
-st.subheader("1. Regression Model Evaluation")
+st.subheader("Regression Model Evaluation")
 
 regression_metrics = reg_results.melt(
     id_vars=["Model"],
@@ -364,3 +359,63 @@ fig1.update_layout(
 )
 
 st.plotly_chart(fig1, use_container_width=True)
+
+
+st.subheader("R² Score Comparison")
+
+fig2 = px.bar(
+    reg_results,
+    x="Model",
+    y="R2 Score",
+    color="Model",
+    text_auto=".3f",
+    title="R² Score of Regression Models"
+)
+
+fig2.update_layout(
+    template="plotly_white",
+    xaxis_title="Models",
+    yaxis_title="R² Score"
+)
+
+st.plotly_chart(fig2, use_container_width=True)
+
+
+st.markdown("---")
+st.subheader("Best Performing Models")
+
+best_regression = reg_results.loc[
+    reg_results["RMSE"].idxmin()
+]
+
+best_classification = class_results.loc[
+    class_results["F1 Score"].idxmax()
+]
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.success("Best Regression Model")
+
+    st.metric(
+        "Algorithm",
+        best_regression["Model"]
+    )
+
+    st.metric(
+        "RMSE",
+        round(best_regression["RMSE"], 3)
+    )
+
+with col2:
+    st.success("Best Classification Model")
+
+    st.metric(
+        "Algorithm",
+        best_classification["Model"]
+    )
+
+    st.metric(
+        "F1 Score",
+        round(best_classification["F1 Score"], 3)
+    )
