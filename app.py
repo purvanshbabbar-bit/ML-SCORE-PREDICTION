@@ -382,7 +382,7 @@ st.plotly_chart(fig2, use_container_width=True)
 
 
 st.markdown("---")
-st.subheader("3. Classification Model Evaluation")
+st.subheader("Classification Model Evaluation")
 
 classification_metrics = class_results.melt(
     id_vars=["Model"],
