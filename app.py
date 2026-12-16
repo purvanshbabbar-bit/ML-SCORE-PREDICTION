@@ -236,3 +236,31 @@ if actual_score > 0:
         "Difference from my prediction:",
         round(abs(actual_score - my_prediction), 2)
     )
+
+import plotly.graph_objects as go
+
+st.header("Performance Overview")
+
+gauge = go.Figure(go.Indicator(
+    mode="gauge+number",
+    value=float(final_average),
+    title={"text": "Predicted Final Average"},
+    gauge={
+        "axis": {"range": [0, 100]},
+        "bar": {"color": "#2563EB"},
+        "steps": [
+            {"range": [0, 60], "color": "#FECACA"},
+            {"range": [60, 80], "color": "#FEF3C7"},
+            {"range": [80, 100], "color": "#BBF7D0"}
+        ]
+    }
+))
+
+st.plotly_chart(gauge, use_container_width=True)
+
+if final_average >= 80:
+    st.success("Excellent! Your predicted performance is HIGH.")
+elif final_average >= 60:
+    st.warning("Your predicted performance is AVERAGE.")
+else:
+    st.error("Your predicted performance is LOW.")
